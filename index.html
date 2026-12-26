@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Интернет-архив · Настройка VK ID</title>
+<link rel="icon" href="data:,">
+<script>
+const returned = !!(location.search || location.hash);
+if (returned) history.replaceState(null, '', location.pathname);
+</script>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light dark;--paper:#f0f3f8;--card:#fff;--ink:#131f37;--sub:#4c5f78;--line:#dce4ef;--blue:#065bce;--tint:#e7f1ff}
+@media(prefers-color-scheme:dark){:root{--paper:#101722;--card:#192333;--ink:#eef5ff;--sub:#b6c8dd;--line:#334256;--blue:#8ebeff;--tint:#243c5a}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(100% - 32px,560px);margin:clamp(24px,8vh,80px) auto}
+header{display:flex;align-items:center;gap:12px;color:var(--sub);font-weight:600;font-size:15px}
+svg{color:var(--blue)}
+h1{font-size:clamp(26px,6vw,34px);line-height:1.16;letter-spacing:-.03em;margin:28px 0 12px}
+p{margin:0 0 24px;color:var(--sub)}
+article{border:1px solid var(--line);border-radius:20px;padding:20px;background:var(--card);margin:14px 0}
+h2{font-size:15px;font-weight:550;margin:0;color:var(--sub)}
+code{display:block;font:550 16px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;user-select:all;margin:10px 0 16px}
+button{color:var(--blue);background:var(--tint);display:block;text-align:center;border-radius:12px;border:0;padding:13px;width:100%;font:600 16px/1.4 system-ui;cursor:pointer}
+button:active{transform:translateY(1px)}button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+footer{color:var(--sub);font-size:14px;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+<header><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="26" height="6" rx="1"/><path d="M5 11v15h22V11M13 16h6"/></svg>Интернет-архив</header>
+<h1>Настройка VK ID</h1>
+<p id="info">Скопируйте значения в форму регистрации веб-приложения. Сохраните косую черту в конце второго адреса.</p>
+<article>
+<h2>Базовый домен</h2>
+<code>sssseeerrgg.github.io</code>
+<button type="button" aria-label="Скопировать базовый домен">Скопировать домен</button>
+</article>
+<article>
+<h2>Доверенный Redirect URL</h2>
+<code>https://sssseeerrgg.github.io/vk-auth/</code>
+<button type="button" aria-label="Скопировать адрес возврата">Скопировать адрес</button>
+</article>
+<footer aria-live="polite">Здесь не нужно вводить пароль или токен. Подключение авторизации ещё не завершено.</footer>
+</main>
+<script>
+const statusLine = document.querySelector('footer');
+if (returned) {
+  document.querySelector('h1').textContent = 'Авторизация не завершена';
+  document.querySelector('#info').textContent = 'Эта страница пока используется только для настройки адреса возврата. Обмен кода на токен не выполнялся.';
+  document.querySelectorAll('article').forEach(section => section.hidden = true);
+  statusLine.textContent = 'Не пересылайте ссылки и коды авторизации.';
+}
+for (const button of document.querySelectorAll('button')) {
+  const value = button.previousElementSibling;
+  const label = button.textContent;
+  let timeout;
+  button.addEventListener('click', async () => {
+    clearTimeout(timeout);
+    try {
+      await navigator.clipboard.writeText(value.textContent);
+      button.textContent = 'Скопировано ✓';
+      statusLine.textContent = value.previousElementSibling.textContent + ' в буфере обмена.';
+    } catch {
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.selectAllChildren(value);
+      statusLine.textContent = 'Удерживайте выделенный текст и выберите «Копировать».';
+    }
+    timeout = setTimeout(() => {button.textContent = label}, 2300);
+  });
+}
+</script>
+</body>
+</html>
